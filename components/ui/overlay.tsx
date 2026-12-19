@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
 import { AlertTriangle, X } from "lucide-react"
@@ -182,44 +182,100 @@ export function Dropdown({
   className?: string
 }) {
   const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState<{ top: number, left: number, width: number | null, maxHeight: number, up: boolean } | null>(null)
   const ref = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const mounted = useMounted()
+
+  // Hitung posisi agar panel selalu berada di dalam layar, termasuk di HP
+  const place = useCallback(() => {
+    const anchor = ref.current
+    const panel = panelRef.current
+    if (!anchor || !panel) return
+    const r = anchor.getBoundingClientRect()
+    const vw = document.documentElement.clientWidth
+    const vh = window.innerHeight
+    const gap = 8
+    const margin = 10
+    const natural = panel.scrollWidth
+    const width = Math.min(natural, vw - margin * 2)
+    let left = align === "right" ? r.right - width : r.left
+    left = Math.max(margin, Math.min(left, vw - width - margin))
+    const below = vh - r.bottom - gap - margin
+    const above = r.top - gap - margin
+    const up = below < 240 && above > below
+    const maxHeight = Math.max(160, up ? above : below)
+    const top = up ? Math.max(margin, r.top - gap - Math.min(panel.scrollHeight, maxHeight)) : r.bottom + gap
+    setPos({ top, left, width: natural > vw - margin * 2 ? width : null, maxHeight, up })
+  }, [align])
+
+  const close = useCallback(() => {
+    setOpen(false)
+    setPos(null)
+  }, [])
+
+  useLayoutEffect(() => {
+    if (open) place()
+  }, [open, place])
 
   useEffect(() => {
     if (!open) return
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      const t = e.target as Node
+      if (ref.current?.contains(t) || panelRef.current?.contains(t)) return
+      close()
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false)
+      if (e.key === "Escape") close()
     }
+    const onMove = () => place()
     document.addEventListener("mousedown", onDown)
+    document.addEventListener("touchstart", onDown, { passive: true })
     window.addEventListener("keydown", onKey)
+    window.addEventListener("resize", onMove)
+    window.addEventListener("scroll", onMove, true)
     return () => {
       document.removeEventListener("mousedown", onDown)
+      document.removeEventListener("touchstart", onDown)
       window.removeEventListener("keydown", onKey)
+      window.removeEventListener("resize", onMove)
+      window.removeEventListener("scroll", onMove, true)
     }
-  }, [open])
+  }, [open, place, close])
 
   return (
     <div ref={ref} className="relative">
-      {trigger({ open, toggle: () => setOpen((v) => !v) })}
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            className={cn(
-              "absolute top-full z-50 mt-2 min-w-48 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-xl",
-              align === "right" ? "right-0" : "left-0",
-              className,
-            )}
-          >
-            {children(() => setOpen(false))}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {trigger({ open, toggle: () => (open ? close() : setOpen(true)) })}
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {open ? (
+                <motion.div
+                  ref={panelRef}
+                  initial={{ opacity: 0, y: pos?.up ? 6 : -6, scale: 0.98 }}
+                  animate={{ opacity: pos ? 1 : 0, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.15 }}
+                  style={{
+                    position: "fixed",
+                    top: pos?.top ?? 0,
+                    left: pos?.left ?? 0,
+                    width: pos?.width ?? undefined,
+                    maxHeight: pos?.maxHeight,
+                    visibility: pos ? "visible" : "hidden",
+                  }}
+                  className={cn(
+                    "scroll-thin z-[80] min-w-48 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 shadow-xl",
+                    className,
+                  )}
+                >
+                  {children(close)}
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }
