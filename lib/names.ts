@@ -62,6 +62,7 @@ function decide(list: Profile[]): MatchResult | null {
  * 2. Sama dengan salah satu kata di nama lengkap, misalnya nama depan
  * 3. Awalan nama lengkap atau panggilan, minimal 3 huruf
  * 4. Salah ketik satu sampai dua huruf
+ * 5. Nama yang diketik lebih panjang dari nama terdaftar, misalnya terdaftar "Naz" lalu diketik "Nazril Ravi Pratama"
  */
 export function matchMember(input: string, profiles: Profile[]): MatchResult {
   const q = normName(input)
@@ -88,6 +89,15 @@ export function matchMember(input: string, profiles: Profile[]): MatchResult {
         .map((d) => d.p),
     )
     if (fuzzy) return fuzzy
+  }
+
+  const longer = data
+    .map((d) => ({ p: d.p, len: Math.max(0, ...d.exact.filter((a) => a.length >= 3 && q.startsWith(a)).map((a) => a.length)) }))
+    .filter((x) => x.len > 0)
+  if (longer.length) {
+    const best = Math.max(...longer.map((x) => x.len))
+    const picked = decide(longer.filter((x) => x.len === best).map((x) => x.p))
+    if (picked) return picked
   }
 
   return { status: "none" }

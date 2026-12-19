@@ -1,251 +1,132 @@
 # AIO Tech Operations Hub
 
-Web operasional untuk tim AIO Tech dan AIO PestGuard. Satu tempat untuk notulensi rapat, penjadwalan, papan tugas, inventaris dan peminjaman barang, pengadaan dan RAB, peta unit perangkap di lapangan, laporan kunjungan, data mitra, dokumen, analitik, dan log aktivitas.
+An operations web app for the AIO Tech team behind **AIO PestGuard**, a solar-powered UV pest trap with an AI camera. It brings meeting notes, scheduling, tasks, inventory, procurement, field units, and field reports into one shared workspace, with charts and written insights on top of the data.
 
-Web ini punya dua mode:
+Built for the Operations Division, open to other teams through read-only access.
 
-1. **Mode Demo.** Aktif otomatis kalau Supabase belum dihubungkan. Semua fitur bisa dicoba dengan data contoh yang tersimpan di browser. Tombol Hapus data contoh di Dashboard atau Pengaturan memperlihatkan tampilan saat data contoh dikosongkan.
-2. **Mode Supabase.** Aktif otomatis setelah environment variable diisi. Data tersimpan online dan sinkron realtime ke semua anggota tim.
+## What is in it
 
-## Cara login
+### Workspace modules
 
-Tidak ada daftar nama di halaman login. Anggota cukup mengetik:
-
-| Kolom | Isi |
+| Module | What it does |
 | --- | --- |
-| Nama | Nama lengkap atau nama panggilan, contoh `Nazril Ravi Pratama`, `nazril`, atau `Naz` |
-| Password | Password tim, bawaannya `naznaznaz123` |
+| Dashboard | Greeting, smart summary generated from live data, today's agenda, productivity chart, inventory status, upcoming tasks, recent activity, and field unit health |
+| Analytics | Period report (30, 60, 90 days) with KPIs for completion, on-time rate, and unit uptime, a 13-week activity calendar, task flow, pest catch per unit, and recommended actions |
+| Meeting Notes | Attendees, agenda, discussion, decisions, and follow ups. Follow ups become tasks automatically. Printable as PDF and shareable to WhatsApp |
+| Scheduling | Monthly calendar with colored activity types, 30-day agenda, and `.ics` export for Google Calendar or a phone calendar |
+| Tasks | Kanban board with drag and drop, filters by member and priority, overdue markers, and a WhatsApp reminder button |
+| Inventory | Ready stock vs minimum level, low stock alerts, loans and returns, WhatsApp return reminders, a QR code label per item, and Excel export |
+| Procurement | One request per item in the same format as the team budget sheet (RAB). Lead or treasurer approves or rejects with a note, the team records the actual price, store, and receipt photo, and received items go straight into inventory. CSV import and export in the RAB format, charts by stage, category, and priority, and planned vs actual spending |
+| Trap Units | Map of every AIO PestGuard unit with status, battery, service schedule, live signal status (online, last data, no signal), pest catch history, and a field photo gallery |
+| Field Reports | Visit form with an inspection checklist, insect count, dominant pest, and up to 4 compressed photos. Maintenance reports update the unit service date. Device data arrives as daily automatic reports |
+| Partners and Fields | Farmers, farmer groups, agencies, campuses, investors, and vendors with direct WhatsApp, call, and email links |
+| Team Members | Workload per member, on-time rate, and role management |
+| Documents | File upload up to 10 MB (PDF, Word, Excel, PowerPoint, images) or links to Google Drive, Figma, and Notion |
+| Activity Log | Who changed what and when, with daily activity charts |
+| Settings | Profile, light and dark theme, language, notifications, app install, sample data, backup, and team password |
 
-Sistem mengenali nama dengan longgar: huruf besar dan kecil dianggap sama, spasi berlebih dan tanda baca diabaikan, nama depan atau satu kata dari nama lengkap juga diterima, dan salah ketik satu sampai dua huruf masih dikenali. Kalau ada dua anggota yang cocok, sistem meminta nama yang lebih lengkap.
+### Across the whole app
 
-Nama dan panggilan setiap anggota diatur admin di menu **Anggota Tim**. Di Mode Demo sudah ada contoh anggota, salah satunya `Nazril Ravi Pratama` dengan panggilan `Naz` sebagai admin.
-
-## Fitur
-
-| Modul | Isi |
+| Feature | Details |
 | --- | --- |
-| Dashboard | Sapaan, ringkasan cerdas otomatis, jadwal hari ini, grafik produktivitas, status inventaris, tugas terdekat, aktivitas terbaru, kesehatan unit lapangan |
-| Analitik | Laporan naratif per periode, KPI penyelesaian dan ketepatan waktu, tren tugas, tangkapan hama per unit, uptime unit, rekomendasi tindakan |
-| Notulensi | Catat rapat lengkap dengan peserta, agenda, pembahasan, keputusan, dan tindak lanjut yang otomatis menjadi tugas. Bisa dicetak, disimpan sebagai PDF, atau dibagikan ringkasannya ke WhatsApp |
-| Penjadwalan | Kalender bulanan dengan jenis kegiatan berwarna, agenda 30 hari ke depan, ekspor ke Google Calendar lewat file .ics |
-| Tugas | Papan Kanban dengan seret dan lepas, filter anggota dan prioritas, penanda tenggat terlambat, tombol Ingatkan yang membuka WhatsApp dengan pesan pengingat terisi |
-| Inventaris | Stok siap pakai, peringatan stok menipis, peminjaman dan pengembalian, pengingat pengembalian lewat WhatsApp, QR code per barang, ekspor ke Excel |
-| Pengadaan | Pengajuan pembelian per barang seperti format RAB, keputusan ketua atau bendahara dengan catatan, pencatatan harga yang benar-benar dibayar dan foto nota, barang yang diterima langsung masuk inventaris, grafik per kategori dan prioritas, impor dan ekspor CSV format RAB |
-| Unit Perangkap | Peta sebaran unit, status, baterai, jadwal servis, status sinyal (online, terakhir kirim data, tanpa sinyal), riwayat tangkapan hama, galeri foto lapangan per unit |
-| Laporan Lapangan | Form kunjungan dengan checklist, jumlah serangga, hama dominan, dan sampai 4 foto yang dikompres otomatis. Laporan maintenance memperbarui jadwal servis unit. Data dari alat masuk sebagai laporan otomatis harian |
-| Mitra dan Lahan | Data petani, kelompok tani, dinas, vendor, dengan tombol WhatsApp langsung |
-| Anggota Tim | Beban kerja per anggota, ketepatan waktu, tambah dan edit nama serta panggilan, pengaturan peran |
-| Dokumen | Unggah file sampai 10 MB (PDF, Word, Excel, PowerPoint, gambar) atau simpan tautan Google Drive, Figma, Notion |
-| Log Aktivitas | Riwayat siapa mengubah apa dan kapan |
-| Pengaturan | Profil dan nama panggilan, tema terang dan gelap, isi atau hapus data contoh, notifikasi browser, pasang sebagai aplikasi, putar ulang animasi pembuka, backup data, ganti password tim |
+| Intro animation | Logo stroke animation with fireflies and a circular reveal, shown once per session and replayable |
+| Login by name | One shared team password. Members type their full name or nickname, matched regardless of case, spacing, small typos, or a longer version of the registered name |
+| Two languages | Indonesian and English, switchable from the top bar, the login page, or Settings |
+| Detailed charts | Interactive legends, rich tooltips with share and difference from average, reference lines, peak markers, and a table view on every chart. Colorblind-safe palette in light and dark mode |
+| Written insights | Every major chart comes with a short paragraph explaining what the numbers mean |
+| Quick create | A Create button on desktop and a center button on the mobile bottom bar to add any record from anywhere |
+| Search | Ctrl K command palette across pages, tasks, meeting notes, items, units, partners, and procurement |
+| Notifications | Daily browser digest plus alerts for overdue tasks, offline units, low stock, late loans, and pending purchase requests |
+| Installable app | PWA with home screen icon, offline fallback page, and cached pages for weak signal in the field |
+| Sample data | One button fills every module with sample data dated today, another removes only that sample data |
+| Responsive | Checked at 360, 390, 768, 1024, 1280, and 1440 pixel widths in both languages |
 
-Fitur pendukung di semua halaman:
+### Fixed data
 
-| Fitur | Isi |
-| --- | --- |
-| Bisa dipasang seperti aplikasi | Di Android dan laptop lewat tombol Pasang di Pengaturan. Di iPhone lewat Safari, Bagikan, Tambah ke Layar Utama. Halaman yang pernah dibuka tetap tampil saat sinyal hilang |
-| Navigasi bawah di HP | Beranda, Tugas, tombol Buat di tengah, Jadwal, dan Menu |
-| Tombol Buat cepat | Buat tugas, notulensi, jadwal, laporan lapangan, pengajuan beli, barang, mitra, atau dokumen dari halaman mana pun |
-| Notifikasi | Ringkasan sekali sehari dan peringatan merah baru, misalnya unit tanpa sinyal atau tugas lewat tenggat |
-| Pencarian cepat | Tekan Ctrl K untuk mencari halaman, tugas, notulensi, barang, unit, mitra, dan pengajuan |
-| Bahasa Indonesia dan English | Tombol ID dan EN di bilah atas, di halaman login, dan di Pengaturan. Pilihan tersimpan di browser masing-masing |
+The Operation Division budget from Pertamuda 2026 is stored as permanent data in Procurement: 16 items worth Rp12.340.500. Ten items are approved (Rp9.645.000) and six items not approved by the founder are recorded as rejected (Rp2.695.500). This data is never removed by the sample data button. Source: `lib/fixed.ts`.
 
-Catatan bahasa: seluruh tampilan, tombol, grafik, tanggal, dan angka ikut berganti ke bahasa Inggris. Isi yang diketik tim, misalnya judul tugas atau catatan rapat, tetap tampil sesuai yang ditulis. Kamus terjemahan ada di `lib/i18n-en.ts`, jadi teks baru cukup ditambahkan di sana.
+### Device data endpoint
 
-Fitur tambahan: animasi pembuka dengan logo yang digambar ulang, pencarian cepat dengan **Ctrl K**, notifikasi hal mendesak, mode gelap, tampilan responsif untuk HP.
-
-## Teknologi
-
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion untuk animasi, Recharts untuk grafik, Leaflet untuk peta, Supabase untuk database dan login, font Plus Jakarta Sans.
-
-## Langkah 1. Buka di VS Code
-
-1. Ekstrak file zip.
-2. Buka folder `aio-tech-ops` di VS Code.
-
-Kalau ingin mencoba di laptop dulu (opsional), pastikan Node.js versi 20 atau lebih baru sudah terpasang, lalu jalankan di terminal VS Code:
+`POST /api/pestguard` lets PestGuard units send readings directly. Each reading updates the unit battery and last seen time, and pest counts become one automatic report per unit per day. Authenticated with a bearer token, validated per field, accepts single readings or batches of up to 100.
 
 ```bash
-npm install
-npm run dev
-```
-
-Buka `http://localhost:3000`. Tanpa file `.env.local` web berjalan di Mode Demo.
-
-## Langkah 2. Upload ke GitHub
-
-1. Buat repository baru di GitHub, misalnya `aio-tech-ops`. Jangan centang opsi menambah README.
-2. Di terminal VS Code jalankan:
-
-```bash
-git init
-git add .
-git commit -m "AIO Tech Operations Hub"
-git branch -M main
-git remote add origin https://github.com/USERNAME/aio-tech-ops.git
-git push -u origin main
-```
-
-Ganti `USERNAME` dengan username GitHub kamu. Bisa juga lewat menu Source Control di VS Code.
-
-## Langkah 3. Deploy ke Vercel
-
-1. Buka vercel.com, klik **Add New** lalu **Project**.
-2. Pilih repository `aio-tech-ops`, klik **Import**.
-3. Framework otomatis terdeteksi sebagai Next.js. Tidak perlu mengubah pengaturan build.
-4. Klik **Deploy**.
-
-Pada tahap ini web sudah online dalam Mode Demo. Masuk dengan nama `Naz` dan password `naznaznaz123`.
-
-Untuk mengganti password tim di Mode Demo, tambahkan environment variable `TEAM_PASSWORD` di Vercel lalu Redeploy. Password diperiksa di server sehingga tidak terlihat di browser. Sebaiknya repository GitHub dibuat **private**.
-
-## Langkah 4. Hubungkan Supabase
-
-### 4a. Buat tabel
-
-1. Buka dashboard Supabase, pilih project kamu.
-2. Buka menu **SQL Editor**, klik **New query**.
-3. Salin seluruh isi file `supabase/schema.sql`, tempel, lalu klik **Run**.
-4. Pastikan muncul pesan Success. File ini aman dijalankan ulang.
-
-### 4b. Buat akun tim
-
-Semua anggota masuk lewat satu akun bersama ini, lalu dikenali dari namanya.
-
-1. Di Supabase buka **Authentication** lalu **Users**.
-2. Klik **Add user** lalu **Create new user**.
-3. Email `tim@aiotech.id`, password `naznaznaz123`.
-4. Centang **Auto Confirm User**, lalu klik **Create user**.
-
-Kalau ingin memakai email lain, ganti juga baris `insert into public.team_accounts` di `schema.sql` dan isi environment variable `NEXT_PUBLIC_TEAM_EMAIL` dengan email tersebut.
-
-### 4c. Matikan pendaftaran akun baru
-
-Buka **Authentication** lalu **Sign In / Providers**, matikan **Allow new users to sign up**, lalu simpan. Database sudah menolak akun selain akun tim, langkah ini menambah lapisan pengaman.
-
-### 4d. Isi environment variable di Vercel
-
-1. Di Supabase klik tombol **Connect** di bagian atas, pilih tab **App Frameworks**, pilih **Next.js**.
-2. Salin nilai URL dan key yang muncul.
-3. Di Vercel buka project, masuk **Settings** lalu **Environment Variables**, tambahkan:
-
-| Name | Value |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL project, contoh `https://xxxx.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key atau anon key |
-| `NEXT_PUBLIC_TEAM_EMAIL` | Opsional, hanya jika email akun tim bukan `tim@aiotech.id` |
-
-Nama `NEXT_PUBLIC_SUPABASE_ANON_KEY` juga diterima kalau Supabase kamu masih memakai anon key.
-
-4. Buka tab **Deployments**, klik titik tiga di deployment teratas, pilih **Redeploy**. Langkah ini wajib karena variabel `NEXT_PUBLIC_` dibaca saat proses build.
-
-Jangan pernah memasukkan **secret key** atau **service_role key** ke variabel yang namanya diawali `NEXT_PUBLIC_`. Satu-satunya tempat service_role key boleh dipakai adalah variabel `SUPABASE_SERVICE_ROLE_KEY` untuk jalur data alat di Langkah 5, karena variabel itu hanya dibaca di server.
-
-### 4e. Login pertama
-
-1. Buka web, ketik nama lengkapmu dan password tim.
-2. Karena daftar anggota masih kosong, orang pertama yang masuk otomatis tercatat sebagai **Admin**.
-3. Tambahkan anggota lain lewat menu **Anggota Tim**. Mereka bisa langsung masuk dengan nama atau panggilannya.
-
-### 4f. Data contoh (opsional)
-
-Database baru masih kosong sehingga grafik dan insight belum terlihat. Admin cukup menekan satu tombol, **Pakai data contoh di semua modul**, di Dashboard atau di menu **Pengaturan**.
-
-- Semua modul langsung terisi data contoh bertanggal hari ini: notulensi, jadwal, tugas, inventaris dan peminjaman, pengadaan kas operasional, unit perangkap, laporan lapangan, mitra, dokumen, dan 6 anggota contoh yang jabatannya bertanda (contoh).
-- Data contoh milik Nazril otomatis menjadi milik akun admin yang menekan tombol.
-- Selama data contoh dipakai, Dashboard menampilkan pengingat berwarna kuning.
-- Tekan **Hapus data contoh** untuk membersihkannya. Hanya data contoh yang terhapus, data yang dibuat tim dan RAB Operation tetap aman.
-- Tombol yang sama juga ada di Mode Demo.
-- Isi data contoh ada di file `lib/seed.ts`.
-
-### 4g. Data tetap RAB Operation
-
-RAB Divisi Operation hasil Pertamuda 2026 (16 item, total Rp12.340.500) tersimpan sebagai data tetap di menu Pengadaan. Sebanyak 10 item berstatus Disetujui (Rp9.645.000) dan 6 item yang tidak disetujui founder berstatus Ditolak (Rp2.695.500).
-
-- Di Mode Supabase data ini masuk saat `supabase/schema.sql` dijalankan. Jika schema sudah pernah dijalankan sebelumnya, jalankan ulang sekali saja. Aman, data yang sudah ada tidak berubah.
-- Data ini tidak ikut terhapus oleh tombol Hapus data contoh.
-- Isinya ada di file `lib/fixed.ts`.
-
-## Langkah 5 (opsional). Hubungkan alat PestGuard
-
-Alat bisa mengirim data langsung ke web. Setiap kiriman memperbarui baterai dan waktu terakhir unit terlihat, sehingga status sinyal di halaman Unit Perangkap berubah menjadi Online. Jika ada jumlah hama, web membuat satu laporan otomatis per unit per hari.
-
-1. Buat token acak minimal 32 karakter, misalnya dari situs pembuat password.
-2. Di Supabase buka **Project Settings** lalu **API Keys**, salin **service_role** atau **secret key**.
-3. Di Vercel tambahkan dua variabel ini, lalu Redeploy.
-
-| Name | Value |
-| --- | --- |
-| `PESTGUARD_INGEST_TOKEN` | Token acak dari langkah 1 |
-| `SUPABASE_SERVICE_ROLE_KEY` | Key dari langkah 2. Jangan diberi awalan `NEXT_PUBLIC_` |
-
-4. Cek dengan membuka `https://nama-web.vercel.app/api/pestguard`. Jika `ready` bernilai `true`, jalur data siap.
-
-Contoh kiriman dari alat atau terminal:
-
-```bash
-curl -X POST https://nama-web.vercel.app/api/pestguard \
-  -H "Authorization: Bearer TOKEN_KAMU" \
+curl -X POST https://your-app.vercel.app/api/pestguard \
+  -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"unit_code":"PG-001","battery":87,"pest_count":42,"dominant_pest":"Wereng Coklat"}'
+  -d '{"unit_code":"PG-001","battery":87,"pest_count":42,"dominant_pest":"Brown Planthopper"}'
 ```
 
-| Kolom | Wajib | Keterangan |
+| Field | Required | Notes |
 | --- | --- | --- |
-| `unit_code` | Ya | Kode unit seperti di halaman Unit Perangkap, contoh `PG-001` |
-| `battery` | Tidak | Persen baterai 0 sampai 100 |
-| `pest_count` | Tidak | Jumlah hama **kumulatif hari itu**. Mengirim ulang angka yang sama aman dan tidak dihitung dua kali |
-| `dominant_pest` | Tidak | Nama hama terbanyak hasil deteksi kamera |
-| `status` | Tidak | `aktif`, `maintenance`, atau `offline` |
-| `recorded_at` | Tidak | Waktu pengukuran format ISO, contoh `2026-12-19T08:00:00+07:00` |
-| `notes` | Tidak | Catatan bebas |
+| `unit_code` | Yes | Unit code as shown in Trap Units |
+| `battery` | No | Percent, 0 to 100 |
+| `pest_count` | No | Cumulative count for the day. Resending the same value is safe |
+| `dominant_pest` | No | Most detected pest |
+| `status` | No | `aktif`, `maintenance`, or `offline` |
+| `recorded_at` | No | ISO time of the reading |
+| `notes` | No | Free text |
 
-Bisa juga mengirim array berisi beberapa unit sekaligus, maksimal 100 data per kiriman. Kondisi laporan otomatis menjadi Perlu tindak lanjut saat hama mencapai 100 ekor dan Kritis saat mencapai 125 ekor.
+## How it is built
 
-## Pengadaan dan impor RAB
-
-1. Di Google Sheets RAB, pilih **File**, **Download**, **Comma Separated Values (.csv)**.
-2. Di web buka **Pengadaan**, klik **Impor CSV**, pilih file tadi.
-3. Periksa pratinjau, isi nama sumber anggaran (terisi otomatis dari judul sheet), lalu klik **Impor**.
-
-Baris contoh dilewati otomatis, nama pengusul dicocokkan dengan anggota tim, dan baris yang sudah pernah diimpor bisa dilewati. Tombol **Ekspor RAB** menghasilkan CSV dengan urutan kolom yang sama ditambah kolom realisasi, toko, dan tanggal beli, sehingga bisa ditempel kembali ke spreadsheet.
-
-Alur status pengajuan: Diajukan, Disetujui atau Ditolak oleh admin, Dibeli setelah dibayar, lalu Diterima. Saat diterima, barang fisik bisa langsung masuk ke Inventaris.
-
-## Struktur folder
-
-```
-app/                 Halaman (App Router)
-  (app)/             Halaman setelah login
-  api/pestguard/     Jalur data otomatis dari alat
-  login/             Halaman masuk
-  manifest.ts        Pengaturan aplikasi terpasang
-components/
-  brand/             Logo, animasi pembuka, ilustrasi lahan
-  charts/            Komponen grafik
-  features/          Form dan komponen per fitur
-  layout/            Sidebar, topbar, pencarian cepat
-  ui/                Tombol, kartu, input, modal
-lib/                 Tipe data, penyimpanan, login, pengenal nama, insight otomatis
-assets/              Foto sawah dan foto unit PestGuard
-public/sw.js         Service worker untuk mode offline dan notifikasi
-public/icons/        Ikon aplikasi
-supabase/schema.sql  Skema database lengkap dengan aturan akses
-```
-
-## Kalau ada kendala
-
-| Gejala | Solusi |
+| Layer | Choice |
 | --- | --- |
-| Masih muncul Mode Demo setelah isi variable | Lakukan Redeploy di Vercel |
-| Muncul pesan tabel belum dibuat | Jalankan `supabase/schema.sql` di SQL Editor |
-| Password benar tapi nama ditolak | Minta admin menambahkan nama atau panggilanmu di menu Anggota Tim |
-| Password selalu salah di Mode Supabase | Pastikan akun tim sudah dibuat dengan Auto Confirm User dan emailnya sama dengan di team_accounts |
-| Unggah file atau foto gagal di Mode Supabase | Jalankan ulang `supabase/schema.sql` agar bucket penyimpanan `aio-files` dibuat |
-| Notifikasi tidak muncul | Aktifkan di Pengaturan dan izinkan notifikasi di browser. Di iPhone, notifikasi hanya bekerja setelah web dipasang ke Layar Utama |
-| Tombol Pasang tidak muncul | Buka lewat Chrome atau Edge. Jika sudah terpasang, tombol memang disembunyikan |
-| `/api/pestguard` membalas 503 | Isi `PESTGUARD_INGEST_TOKEN` dan `SUPABASE_SERVICE_ROLE_KEY` lalu Redeploy |
-| `/api/pestguard` membalas Kode unit tidak terdaftar | Samakan `unit_code` dengan kode unit di halaman Unit Perangkap |
-| Build gagal di Vercel | Salin isi Build Logs untuk dicek |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
+| Styling | Tailwind CSS 4 with a custom design system, Plus Jakarta Sans |
+| Motion | Motion for page, modal, and intro animations, plus a count-up on stat cards |
+| Charts and maps | Recharts 3, Leaflet with CARTO tiles |
+| Data | Supabase (Postgres, Auth, Storage, Realtime) |
+| Hosting | Vercel |
 
-Innovating for a Smarter Agriculture.
+Notable design decisions:
+
+- **Two data modes.** Without Supabase credentials the app runs in Demo Mode with sample data in the browser. With credentials it syncs in real time across the team with optimistic updates.
+- **Row level security.** Every table is readable and writable only by the registered team account. Anonymous and unknown accounts see nothing. Files live in a private storage bucket with signed URLs.
+- **Translation layer.** The interface is written in Indonesian. English mode swaps visible text, dates, and number formats through a dictionary in `lib/i18n-en.ts` without touching data or logic. Content typed by the team stays as written.
+- **Activity trail.** Every create, update, and delete is logged with the member who did it.
+- **Clean copy.** No en dashes, emoji, semicolons, or middle dots in any interface text.
+
+## Project structure
+
+```
+app/
+  (app)/              Pages after login, one folder per module
+  api/pestguard/      Device data endpoint
+  login/              Login page
+  manifest.ts         Installable app settings
+components/
+  brand/              Logo and intro animation
+  charts/             Chart components
+  features/           Forms and feature components
+  layout/             Sidebar, top bar, bottom bar, command palette
+  ui/                 Buttons, cards, inputs, modals, file upload, language toggle
+lib/
+  store.ts            Data layer for Demo Mode and Supabase
+  auth.tsx            Team login and roles
+  names.ts            Name matching for login
+  insights.ts         Alerts and chart helpers
+  narrative.ts        Written insights
+  seed.ts             Sample data
+  fixed.ts            Fixed Operation budget data
+  i18n.ts             Language switch and translation engine
+  i18n-en.ts          English dictionary
+supabase/schema.sql   Tables, security rules, storage bucket, realtime, and fixed data
+public/sw.js          Service worker for offline pages and notifications
+assets/               Rice field photos and the PestGuard device photo
+```
+
+## Configuration
+
+Set these in Vercel under Settings, Environment Variables, then redeploy.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
+| `NEXT_PUBLIC_TEAM_EMAIL` | Optional, only if the team account email is not `tim@aiotech.id` |
+| `TEAM_PASSWORD` | Optional, team password for Demo Mode |
+| `PESTGUARD_INGEST_TOKEN` | Optional, token for the device data endpoint |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional, server only, used by the device data endpoint. Never prefix it with `NEXT_PUBLIC_` |
+
+Database setup is a single file: run `supabase/schema.sql` in the Supabase SQL Editor, create the team account `tim@aiotech.id` with Auto Confirm, and turn off public sign ups. The first person to log in becomes admin.
+
+To run locally: `npm install` then `npm run dev`.
