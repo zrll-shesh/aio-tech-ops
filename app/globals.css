@@ -214,13 +214,8 @@
   animation: shimmer 1.6s ease infinite;
 }
 
-.leaflet-container {
+.aio-map .maplibregl-map {
   font-family: var(--font-sans);
-  background: var(--surface-2);
-  border-radius: 1.25rem;
-}
-.leaflet-control-attribution {
-  font-size: 10px;
 }
 
 @media print {
@@ -258,4 +253,108 @@ html[data-intro="done"] .intro-gate {
 /* Bahasa Inggris: sembunyikan sebentar sampai teks selesai diterjemahkan agar tidak berkedip */
 html[data-lang="en"]:not([data-i18n="ready"]) body {
   visibility: hidden;
+}
+
+/* Peta 3D */
+.aio-glass {
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 8px 24px rgb(8 20 13 / 0.14),
+    inset 0 0 0 1px color-mix(in oklab, var(--line) 80%, transparent);
+}
+.aio-marker {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.aio-marker-ring,
+.aio-marker-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--c);
+}
+.aio-marker-ring {
+  inset: 0;
+  opacity: 0;
+}
+.aio-marker-dot {
+  inset: 5px;
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 14px 3px var(--c);
+  transition:
+    inset 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.aio-marker.is-online .aio-marker-ring {
+  animation: aio-pulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.aio-marker.is-selected .aio-marker-dot,
+.aio-marker.is-touring .aio-marker-dot {
+  inset: 3px;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--c),
+    0 0 26px 6px var(--c);
+}
+.aio-marker-tag {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgb(9 24 16 / 0.86);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.aio-marker:hover .aio-marker-tag,
+.aio-marker.is-selected .aio-marker-tag,
+.aio-marker.is-touring .aio-marker-tag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+@keyframes aio-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+.aio-map .maplibregl-ctrl-group {
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  box-shadow: 0 8px 24px rgb(8 20 13 / 0.14);
+  backdrop-filter: blur(12px);
+}
+.aio-map .maplibregl-ctrl-bottom-right {
+  bottom: 4px;
+}
+.aio-map .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+html.dark .aio-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) hue-rotate(180deg);
+}
+html.dark .aio-map .maplibregl-ctrl-attrib {
+  background: rgb(10 20 14 / 0.7);
+  color: #cfdcd3;
+}
+html.dark .aio-map .maplibregl-ctrl-attrib a {
+  color: #cfdcd3;
 }

@@ -191,23 +191,12 @@ function Perangkat() {
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
-          <Card className="p-3">
+          <Card className="p-2 sm:p-3">
             {units.loading ? (
-              <Skeleton className="h-[440px]" />
+              <Skeleton className="h-[460px] sm:h-[540px]" />
             ) : (
-              <UnitMap units={filtered} selectedId={selectedId} onSelect={(id) => select(id)} height={440} />
+              <UnitMap units={filtered} selectedId={selectedId} onSelect={(id) => select(id)} />
             )}
-            <div className="flex flex-wrap items-center gap-4 px-2 pt-3 pb-1">
-              {UNIT_STATUSES.map((s) => (
-                <span key={s} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-[var(--surface)]"
-                    style={{ background: UNIT_STATUS_META[s].color }}
-                  />
-                  {UNIT_STATUS_META[s].label}
-                </span>
-              ))}
-            </div>
           </Card>
 
           {selected ? (

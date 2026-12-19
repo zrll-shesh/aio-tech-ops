@@ -1133,6 +1133,35 @@ export const EXACT: Record<string, string> = {
   "Disetujui founder": "Approved by the founder",
   "Tidak disetujui founder": "Not approved by the founder",
   "Kas operasional": "Operations cash",
+  "Citra satelit Esri, Maxar, Earthstar Geographics": "Satellite imagery Esri, Maxar, Earthstar Geographics",
+  "Tahan Ctrl lalu scroll untuk zoom peta": "Hold Ctrl and scroll to zoom the map",
+  "Tahan Cmd lalu scroll untuk zoom peta": "Hold Cmd and scroll to zoom the map",
+  "Gunakan dua jari untuk menggeser peta": "Use two fingers to move the map",
+  "Perbesar": "Zoom in",
+  "Perkecil": "Zoom out",
+  "Arahkan ke utara": "Reset north",
+  "Elevasi Mapzen dan AWS Open Data": "Elevation Mapzen and AWS Open Data",
+  "Peta 3D tidak dapat dimuat di perangkat ini. Coba buka di browser lain atau aktifkan akselerasi grafis.": "The 3D map cannot load on this device. Try another browser or turn on hardware acceleration.",
+  "Menyiapkan peta 3D": "Preparing the 3D map",
+  "Wilayah 3D": "3D Regions",
+  "Medan 3D": "3D Terrain",
+  "Peta": "Map",
+  "Satelit": "Satellite",
+  "Hentikan tur": "Stop tour",
+  "Tur 3D ke setiap unit": "3D tour of every unit",
+  "Hentikan": "Stop",
+  "Tur 3D": "3D Tour",
+  "Kembali ke tampilan awal": "Back to the start view",
+  "Keluar layar penuh": "Exit full screen",
+  "Layar penuh": "Full screen",
+  "Unit terpasang": "Units installed",
+  "Belum ada laporan 30 hari terakhir": "No reports in the last 30 days",
+  "Jumlah unit": "Unit count",
+  "Rata-rata serangga per kunjungan, 30 hari": "Average insects per visit, 30 days",
+  "Unit terpasang per kabupaten": "Units installed per regency",
+  "Tinggi pilar = tangkapan terakhir": "Pillar height = latest catch",
+  "Batas wilayah: BPS dan OCHA lewat geoBoundaries (CC BY 3.0 IGO)": "Boundaries: BPS and OCHA via geoBoundaries (CC BY 3.0 IGO)",
+  "Batas wilayah gagal dimuat": "Boundaries failed to load",
   "Prioritas": "Priority",
   "Status": "Status",
   "Jumlah": "Quantity",
@@ -1866,5 +1895,13 @@ export const TEMPLATES: [string, string][] = [
   [
     "{1} hari lagi",
     "in {1} days"
+  ],
+  [
+    "{1} laporan 30 hari, terakhir {2}",
+    "{1} reports in 30 days, latest {2}"
+  ],
+  [
+    "({1} online)",
+    "({1} online)"
   ]
 ]

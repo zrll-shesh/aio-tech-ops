@@ -3,3 +3,4 @@ node_modules
 package-lock.json
 supabase
 lib/i18n-en.ts
+public/maplibre

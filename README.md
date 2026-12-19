@@ -17,7 +17,7 @@ Built for the Operations Division, open to other teams through read-only access.
 | Tasks | Kanban board with drag and drop, filters by member and priority, overdue markers, and a WhatsApp reminder button |
 | Inventory | Ready stock vs minimum level, low stock alerts, loans and returns, WhatsApp return reminders, a QR code label per item, and Excel export |
 | Procurement | One request per item in the same format as the team budget sheet (RAB). Lead or treasurer approves or rejects with a note, the team records the actual price, store, and receipt photo, and received items go straight into inventory. CSV import and export in the RAB format, charts by stage, category, and priority, and planned vs actual spending |
-| Trap Units | Map of every AIO PestGuard unit with status, battery, service schedule, live signal status (online, last data, no signal), pest catch history, and a field photo gallery |
+| Trap Units | Interactive 3D map built on MapLibre GL: a 3D choropleth of the 38 regencies of East Java by pest catch or unit count, 3D terrain with hillshade, a satellite view, glowing unit pillars, pulsing online markers, and a 3D drone-style tour of every unit. Plus status, battery, service schedule, live signal, pest catch history, and a field photo gallery per unit |
 | Field Reports | Visit form with an inspection checklist, insect count, dominant pest, and up to 4 compressed photos. Maintenance reports update the unit service date. Device data arrives as daily automatic reports |
 | Partners and Fields | Farmers, farmer groups, agencies, campuses, investors, and vendors with direct WhatsApp, call, and email links |
 | Team Members | Workload per member, on-time rate, and role management |
@@ -73,7 +73,7 @@ curl -X POST https://your-app.vercel.app/api/pestguard \
 | Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
 | Styling | Tailwind CSS 4 with a custom design system, Plus Jakarta Sans |
 | Motion | Motion for page, modal, and intro animations, plus a count-up on stat cards |
-| Charts and maps | Recharts 3, Leaflet with CARTO tiles |
+| Charts and maps | Recharts 3, MapLibre GL 6 with OpenFreeMap vector tiles, Esri satellite imagery, and AWS Terrain Tiles for 3D elevation |
 | Data | Supabase (Postgres, Auth, Storage, Realtime) |
 | Hosting | Vercel |
 
@@ -82,6 +82,7 @@ Notable design decisions:
 - **Two data modes.** Without Supabase credentials the app runs in Demo Mode with sample data in the browser. With credentials it syncs in real time across the team with optimistic updates.
 - **Row level security.** Every table is readable and writable only by the registered team account. Anonymous and unknown accounts see nothing. Files live in a private storage bucket with signed URLs.
 - **Translation layer.** The interface is written in Indonesian. English mode swaps visible text, dates, and number formats through a dictionary in `lib/i18n-en.ts` without touching data or logic. Content typed by the team stays as written.
+- **Map data.** Regency boundaries come from geoBoundaries (BPS and OCHA, CC BY 3.0 IGO) and are bundled in `public/geo`. Base maps and elevation need no API key. If a base map cannot load, the map falls back to a plain background and still shows every layer of team data.
 - **Activity trail.** Every create, update, and delete is logged with the member who did it.
 - **Clean copy.** No en dashes, emoji, semicolons, or middle dots in any interface text.
 
@@ -111,6 +112,8 @@ lib/
   i18n-en.ts          English dictionary
 supabase/schema.sql   Tables, security rules, storage bucket, realtime, and fixed data
 public/sw.js          Service worker for offline pages and notifications
+public/geo/           East Java regency boundaries for the 3D map
+scripts/              Build helper that copies the MapLibre worker
 assets/               Rice field photos and the PestGuard device photo
 ```
 

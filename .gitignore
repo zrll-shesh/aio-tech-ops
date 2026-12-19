@@ -8,3 +8,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Disalin otomatis saat build
+public/maplibre/
