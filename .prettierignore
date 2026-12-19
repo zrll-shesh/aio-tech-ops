@@ -2,3 +2,4 @@ node_modules
 .next
 package-lock.json
 supabase
+lib/i18n-en.ts

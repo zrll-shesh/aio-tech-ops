@@ -13,6 +13,7 @@ import sawah from "@/assets/sawah.jpg"
 import terasering from "@/assets/sawah-terasering.jpg"
 import karst from "@/assets/sawah-karst.jpg"
 import device from "@/assets/pestguard-device.png"
+import { LangToggle } from "@/components/ui/LangToggle"
 
 const SLIDES = [sawah, terasering, karst]
 
@@ -72,6 +73,9 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/80 to-brand-950/35" />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-transparent to-brand-950/40" />
       <div className="pointer-events-none absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-brand-500/25 blur-3xl" />
+      <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
+        <LangToggle variant="glass" />
+      </div>
 
       <div className="relative z-10 mx-auto grid grid-cols-1 min-h-screen w-full max-w-7xl items-center gap-10 px-5 py-10 sm:px-10 lg:grid-cols-[1.45fr_1fr] lg:gap-6">
         <section className="hidden lg:block">

@@ -254,3 +254,8 @@
 html[data-intro="done"] .intro-gate {
   display: none;
 }
+
+/* Bahasa Inggris: sembunyikan sebentar sampai teks selesai diterjemahkan agar tidak berkedip */
+html[data-lang="en"]:not([data-i18n="ready"]) body {
+  visibility: hidden;
+}

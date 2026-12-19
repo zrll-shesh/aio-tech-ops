@@ -344,7 +344,13 @@ function PengadaanContent() {
             }}
           >
             <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[200px_1fr]">
-              <Donut data={donutData} height={200} centerValue={fmtCompactCurrency(stats.activeTotal).replace(/^Rp/, "")} centerLabel="rupiah aktif" unit="rb" />
+              <Donut
+                data={donutData}
+                height={200}
+                centerValue={fmtCompactCurrency(stats.activeTotal).replace(/^Rp/, "")}
+                centerLabel="rupiah aktif"
+                unit="rb"
+              />
               <DonutLegend data={donutData} unit="rb" />
             </div>
           </ChartCard>

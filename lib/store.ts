@@ -276,6 +276,31 @@ export async function insertRows<K extends TableName>(name: K, data: InsertInput
   return rows
 }
 
+/** Menghapus banyak baris berdasarkan id, tanpa catatan aktivitas per baris. */
+export async function deleteRowsByIds<K extends TableName>(name: K, ids: string[]): Promise<number> {
+  await loadTable(name)
+  const set = new Set(ids)
+  const before = getState(name).rows
+  const present = before.filter((r) => set.has((r as { id: string }).id)).map((r) => (r as { id: string }).id)
+  if (!present.length) return 0
+  patchRows(name, (rows) => rows.filter((r) => !set.has((r as { id: string }).id)))
+  try {
+    if (isSupabaseConfigured) {
+      const chunks = Array.from({ length: Math.ceil(present.length / 100) }, (_, i) => present.slice(i * 100, i * 100 + 100))
+      for (const chunk of chunks) {
+        const { error } = await getSupabase().from(name).delete().in("id", chunk)
+        if (error) throw error
+      }
+    } else {
+      localWrite(name, getState(name).rows)
+    }
+  } catch (err) {
+    setState(name, { ...getState(name), rows: before })
+    throw new Error(friendlyError(err))
+  }
+  return present.length
+}
+
 export async function updateRow<K extends TableName>(name: K, id: string, patch: Partial<TableMap[K]>, opts: MutateOpts = {}) {
   await loadTable(name)
   const before = getState(name).rows

@@ -6,6 +6,7 @@ import { format } from "date-fns"
 import { id as localeId } from "date-fns/locale/id"
 import { Bell, CalendarDays, LogOut, Menu, Moon, Plus, Search, Settings, Sun, UserRound } from "lucide-react"
 import { QUICK_ITEMS, triggerQuickAdd } from "@/lib/quickAdd"
+import { LangToggle } from "@/components/ui/LangToggle"
 import { useAuth } from "@/lib/auth"
 import { useTheme } from "@/lib/theme"
 import { useAlerts } from "@/lib/insights"
@@ -110,6 +111,8 @@ export function Topbar({ onMenu, onSearch }: { onMenu: () => void, onSearch: () 
             </Dropdown>
           ) : null}
 
+          <LangToggle className="hidden sm:flex" />
+
           <button
             type="button"
             onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
@@ -189,6 +192,9 @@ export function Topbar({ onMenu, onSearch }: { onMenu: () => void, onSearch: () 
                     <Badge tone={ROLE_META[user.role].tone} className="mt-2">
                       {ROLE_META[user.role].label}
                     </Badge>
+                  </div>
+                  <div className="px-3 pb-2 sm:hidden">
+                    <LangToggle className="h-10 w-full justify-between" />
                   </div>
                   <Link
                     href="/pengaturan"

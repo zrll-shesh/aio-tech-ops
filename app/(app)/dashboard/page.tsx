@@ -34,6 +34,7 @@ import { LogoMark } from "@/components/brand/Logo"
 import { StatCard } from "@/components/features/StatCard"
 import { ChartCard, Donut, DonutLegend, TrendChart, useChartTheme } from "@/components/charts/Charts"
 import { Avatar, AvatarStack, Badge, Card, CardHeader, EmptyState, Progress, Segmented, Skeleton } from "@/components/ui/primitives"
+import { SampleDataBanner } from "@/components/features/SampleData"
 
 type Range = "7" | "30" | "90"
 
@@ -166,6 +167,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <SampleDataBanner />
       {/* Hero */}
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_1.15fr]">
         <motion.div

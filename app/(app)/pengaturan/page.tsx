@@ -12,6 +12,8 @@ import { DIVISIONS, ROLE_META } from "@/lib/constants"
 import { cn, downloadFile, todayISO } from "@/lib/utils"
 import { LogoMark } from "@/components/brand/Logo"
 import { AppPrefsCard } from "@/components/features/AppPrefs"
+import { SampleDataCard } from "@/components/features/SampleData"
+import { LangToggle } from "@/components/ui/LangToggle"
 import { useConfirm } from "@/components/ui/overlay"
 import { Avatar, Badge, Button, Card, CardHeader, Field, Input, PageHeader, Select } from "@/components/ui/primitives"
 
@@ -175,6 +177,10 @@ export default function PengaturanPage() {
                 </button>
               ))}
             </div>
+            <div className="mt-5">
+              <p className="mb-2 text-sm font-bold text-ink">Bahasa</p>
+              <LangToggle variant="segmented" />
+            </div>
             <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 ring-1 ring-[var(--line)] sm:flex-row sm:items-center">
               <div className="flex-1">
                 <p className="text-sm font-bold text-ink">Animasi pembuka</p>
@@ -263,6 +269,8 @@ export default function PengaturanPage() {
               </div>
             )}
           </Card>
+
+          <SampleDataCard />
 
           <Card className="p-5 sm:p-6">
             <CardHeader icon={Download} title="Cadangan data" subtitle="Unduh seluruh data dalam satu file JSON" />

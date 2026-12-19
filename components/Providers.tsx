@@ -1,11 +1,25 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 import { Toaster } from "sonner"
 import { ThemeProvider, useTheme } from "@/lib/theme"
 import { AuthProvider } from "@/lib/auth"
 import { ConfirmProvider } from "@/components/ui/overlay"
 import { IntroSplash } from "@/components/brand/IntroSplash"
+import { getLang, startTranslation } from "@/lib/i18n"
+
+function TranslationAgent() {
+  useEffect(() => {
+    if (getLang() !== "en") return
+    const t = window.setTimeout(() => {
+      startTranslation().catch(() => {
+        document.documentElement.dataset.i18n = "ready"
+      })
+    }, 0)
+    return () => window.clearTimeout(t)
+  }, [])
+  return null
+}
 
 function ThemedToaster() {
   const { resolved } = useTheme()
@@ -29,6 +43,7 @@ export function Providers({ children }: { children: ReactNode }) {
           {children}
           <IntroSplash />
           <ThemedToaster />
+          <TranslationAgent />
         </ConfirmProvider>
       </AuthProvider>
     </ThemeProvider>

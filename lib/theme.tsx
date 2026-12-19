@@ -77,6 +77,11 @@ export const themeInitScript = `
     if (dark) document.documentElement.classList.add("dark")
     var seen = sessionStorage.getItem("aio-intro-seen")
     document.documentElement.dataset.intro = seen ? "done" : "play"
+    if (localStorage.getItem("aio-lang") === "en") {
+      document.documentElement.lang = "en"
+      document.documentElement.dataset.lang = "en"
+      setTimeout(function () { document.documentElement.dataset.i18n = "ready" }, 2500)
+    }
   } catch (e) {}
 })()
 `

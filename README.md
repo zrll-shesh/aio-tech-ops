@@ -4,7 +4,7 @@ Web operasional untuk tim AIO Tech dan AIO PestGuard. Satu tempat untuk notulens
 
 Web ini punya dua mode:
 
-1. **Mode Demo.** Aktif otomatis kalau Supabase belum dihubungkan. Semua fitur bisa dicoba dengan data contoh yang tersimpan di browser. Menu Pengadaan sudah berisi RAB Pertamuda 2026 divisi Operation, dengan status persetujuan yang hanya ilustrasi.
+1. **Mode Demo.** Aktif otomatis kalau Supabase belum dihubungkan. Semua fitur bisa dicoba dengan data contoh yang tersimpan di browser. Tombol Hapus data contoh di Dashboard atau Pengaturan memperlihatkan tampilan saat data contoh dikosongkan.
 2. **Mode Supabase.** Aktif otomatis setelah environment variable diisi. Data tersimpan online dan sinkron realtime ke semua anggota tim.
 
 ## Cara login
@@ -37,7 +37,7 @@ Nama dan panggilan setiap anggota diatur admin di menu **Anggota Tim**. Di Mode 
 | Anggota Tim | Beban kerja per anggota, ketepatan waktu, tambah dan edit nama serta panggilan, pengaturan peran |
 | Dokumen | Unggah file sampai 10 MB (PDF, Word, Excel, PowerPoint, gambar) atau simpan tautan Google Drive, Figma, Notion |
 | Log Aktivitas | Riwayat siapa mengubah apa dan kapan |
-| Pengaturan | Profil dan nama panggilan, tema terang dan gelap, notifikasi browser, pasang sebagai aplikasi, putar ulang animasi pembuka, backup data, ganti password tim |
+| Pengaturan | Profil dan nama panggilan, tema terang dan gelap, isi atau hapus data contoh, notifikasi browser, pasang sebagai aplikasi, putar ulang animasi pembuka, backup data, ganti password tim |
 
 Fitur pendukung di semua halaman:
 
@@ -48,6 +48,9 @@ Fitur pendukung di semua halaman:
 | Tombol Buat cepat | Buat tugas, notulensi, jadwal, laporan lapangan, pengajuan beli, barang, mitra, atau dokumen dari halaman mana pun |
 | Notifikasi | Ringkasan sekali sehari dan peringatan merah baru, misalnya unit tanpa sinyal atau tugas lewat tenggat |
 | Pencarian cepat | Tekan Ctrl K untuk mencari halaman, tugas, notulensi, barang, unit, mitra, dan pengajuan |
+| Bahasa Indonesia dan English | Tombol ID dan EN di bilah atas, di halaman login, dan di Pengaturan. Pilihan tersimpan di browser masing-masing |
+
+Catatan bahasa: seluruh tampilan, tombol, grafik, tanggal, dan angka ikut berganti ke bahasa Inggris. Isi yang diketik tim, misalnya judul tugas atau catatan rapat, tetap tampil sesuai yang ditulis. Kamus terjemahan ada di `lib/i18n-en.ts`, jadi teks baru cukup ditambahkan di sana.
 
 Fitur tambahan: animasi pembuka dengan logo yang digambar ulang, pencarian cepat dengan **Ctrl K**, notifikasi hal mendesak, mode gelap, tampilan responsif untuk HP.
 
@@ -144,13 +147,24 @@ Jangan pernah memasukkan **secret key** atau **service_role key** ke variabel ya
 2. Karena daftar anggota masih kosong, orang pertama yang masuk otomatis tercatat sebagai **Admin**.
 3. Tambahkan anggota lain lewat menu **Anggota Tim**. Mereka bisa langsung masuk dengan nama atau panggilannya.
 
-| Peran | Hak akses di web |
-| --- | --- |
-| Admin | Akses penuh termasuk mengatur anggota dan password tim |
-| Operasional | Menambah, mengubah, dan menghapus data |
-| Viewer | Hanya melihat. Cocok untuk tim lain atau mentor |
+### 4f. Data contoh (opsional)
 
-Password tim bisa diganti admin di menu **Pengaturan**. Setelah diganti, beri tahu seluruh anggota.
+Database baru masih kosong sehingga grafik dan insight belum terlihat. Admin cukup menekan satu tombol, **Pakai data contoh di semua modul**, di Dashboard atau di menu **Pengaturan**.
+
+- Semua modul langsung terisi data contoh bertanggal hari ini: notulensi, jadwal, tugas, inventaris dan peminjaman, pengadaan kas operasional, unit perangkap, laporan lapangan, mitra, dokumen, dan 6 anggota contoh yang jabatannya bertanda (contoh).
+- Data contoh milik Nazril otomatis menjadi milik akun admin yang menekan tombol.
+- Selama data contoh dipakai, Dashboard menampilkan pengingat berwarna kuning.
+- Tekan **Hapus data contoh** untuk membersihkannya. Hanya data contoh yang terhapus, data yang dibuat tim dan RAB Operation tetap aman.
+- Tombol yang sama juga ada di Mode Demo.
+- Isi data contoh ada di file `lib/seed.ts`.
+
+### 4g. Data tetap RAB Operation
+
+RAB Divisi Operation hasil Pertamuda 2026 (16 item, total Rp12.340.500) tersimpan sebagai data tetap di menu Pengadaan. Sebanyak 10 item berstatus Disetujui (Rp9.645.000) dan 6 item yang tidak disetujui founder berstatus Ditolak (Rp2.695.500).
+
+- Di Mode Supabase data ini masuk saat `supabase/schema.sql` dijalankan. Jika schema sudah pernah dijalankan sebelumnya, jalankan ulang sekali saja. Aman, data yang sudah ada tidak berubah.
+- Data ini tidak ikut terhapus oleh tombol Hapus data contoh.
+- Isinya ada di file `lib/fixed.ts`.
 
 ## Langkah 5 (opsional). Hubungkan alat PestGuard
 
